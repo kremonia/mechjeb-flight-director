@@ -5,7 +5,7 @@ MechJeb Flight Director is an add-on for **MechJeb2** for Kerbal Space Program 1
 - **Flight Director** — a unified autopilot for VTOL, SSTO, plane and rotorcraft craft: take-off, hover, transition, cruise, NAV and landing, with per-craft settings and manual engine-role overrides.
 - **Docking Alignment** — a docking aid with a live camera view from your docking port and DPAI-style alignment, position and velocity markers. It opens from MechJeb's Docking Autopilot panel.
 
-> **Public beta (0.1.172).** Back up your save before using it in an existing career. Report bugs with `KSP.log`, the craft file and steps to reproduce.
+> **Public beta (0.1.172).** Back up your save before using it in an existing career. Read [What works and what doesn't](#what-works-and-what-doesnt) below. Report bugs with `KSP.log`, the craft file and steps to reproduce.
 
 ## Requirements
 
@@ -63,13 +63,33 @@ GameData/MechJebFlightDirector/telemetry/<YYYYMMDD_HHMMSS>_<craft>/
 
 Turn it off again after collecting the data.
 
-## Known limitations (beta)
+## What works and what doesn't
 
-- The autopilot uses universal geometry/engine-role logic (no craft-specific constants), but complex or unusual craft may need manual class/role overrides or tuning.
-- Rotorcraft and runway take-off support should be treated as experimental; reverse-thrust engines are not handled.
-- Flight Director is not an ascent-to-orbit or interplanetary guidance computer; use MechJeb's other modules for those.
-- Docking Alignment does not fly the docking itself and requires the target vessel and compatible free docking ports to be present/loaded.
-- Only Windows has been tested. UI is English-only in this release.
+This is a public beta. Features are listed honestly by verification status for **0.1.172**:
+
+### Verified in game
+
+- **Docking Alignment window** — opens from MechJeb's Docking Autopilot panel; live camera, `View: Camera` / `View: Schematic`, CDI lines, axis marker, roll arc, two yellow velocity lines, readout strip, port cycling and status messages were used and verified in flight in 0.1.169–0.1.170. The 0.1.171 centre-alignment fix and the 0.1.172 telemetry toggle are built and unit/sim tested, but have not been re-flown in game yet.
+- **Flight Director VTOL / rocket-class autopilot** — take-off, hover, landing, manual translation, Cruise and NAV were flown on VTOL test craft in earlier builds; the last in-game telemetry flight was 0.1.162. The 0.1.163–0.1.172 changes are covered by the `control_sim` harness (155 checks) and unit tests (`docking_geometry_test`: 39 checks), but the current build has not been fully re-flown.
+- **UI and per-craft settings** — English interface, settings saved with the craft (VAB/SPH and flight), class override, engine role overrides, `Flight settings` folds.
+- **Telemetry diagnostics** — implemented as opt-in and off by default (global checkbox in `Flight settings`); when enabled writes `state.csv`, `engines.csv`, `rotors.csv` and `events.csv`. Built and tested; not yet re-flown as 0.1.172.
+
+### Experimental — may not work on every craft
+
+- **Plane / SSTO runway take-off, transition and cruise** — implemented and checked in simulation, but earlier in-game builds exposed issues that were fixed; the current build has not been re-flown. Expect to tune `Lift-off speed (runway)`, `Transition speed` and engine roles, and support is experimental.
+- **Breaking Ground rotorcraft** — supports the stock `ModuleRoboticServoRotor` collective (including the stock Quadtaxi KAL-coupled throttle case observed in telemetry), but in-game flight has not been re-verified on the current build. Other robotic parts (servos, hinges, pistons) and modded rotor/engine types are not controlled.
+- **Automatic engine class/role detection** — works for standard layouts, but unusual or modded engine stacks may be misclassified. Use the `Class` override and click engine rows to set `Lift` / `Cruise` / `Manual`.
+- **NAV / waypoint following and braking** — implemented with a speed profile, terrain guard and active braking; tuning is craft-dependent and not validated for every mass, thrust or control-authority combination.
+- **Complex or unusual craft** — the logic is universal (no craft-specific constants), but may need manual class/role overrides or parameter tuning.
+
+### Not supported / does not work
+
+- **Reverse-thrust engines** are not handled.
+- **Docking Alignment does not dock for you.** It is an alignment display and camera; the target vessel must be present/loaded and have free compatible docking ports. Use manual Translation or MechJeb's Docking Autopilot to dock. Roll is displayed but does not gate the `Aligned` verdict (KSP docking capture does not require roll alignment).
+- **No orbit/ascent guidance, maneuver planner, autostage, warp control or interplanetary guidance** — use MechJeb's own modules for those.
+- **Other versions / platforms untested** — only KSP 1.12.5, MechJeb2 2.15.2 and Windows were tested; other KSP/MechJeb2 versions, Linux/macOS, RSS/RO and modded engines are untested.
+- **English UI only** — no language switching in this release.
+- **No automatic cleanup of telemetry files** — if you enable recording, folders under `GameData/MechJebFlightDirector/telemetry/` accumulate until you delete them.
 
 ## Building from source
 
