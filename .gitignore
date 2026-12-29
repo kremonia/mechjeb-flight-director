@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+dist/
+
+# Internal working files and dev logs
+.tmp/
+*.log
+
+# Local test/bench assets (copied KSP/MechJeb binaries, test executables)
+tools/
+
+# IDE/user files
+*.user
+*.suo
+.vs/
+
+# Runtime telemetry output
+GameData/MechJebFlightDirector/telemetry/

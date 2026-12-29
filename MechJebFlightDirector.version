@@ -1,0 +1,16 @@
+{
+  "NAME": "MechJeb Flight Director",
+  "URL": "https://raw.githubusercontent.com/kremonia/mechjeb-flight-director/main/MechJebFlightDirector.version",
+  "DOWNLOAD": "https://github.com/kremonia/mechjeb-flight-director/releases",
+  "VERSION": {
+    "MAJOR": 0,
+    "MINOR": 1,
+    "PATCH": 172,
+    "BUILD": 0
+  },
+  "KSP_VERSION": {
+    "MAJOR": 1,
+    "MINOR": 12,
+    "PATCH": 5
+  }
+}
