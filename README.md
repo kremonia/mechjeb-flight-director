@@ -91,6 +91,8 @@ Output: `bin/MechJebFlightDirector.dll`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+GNU General Public License v3.0 (GPL-3.0) — see [LICENSE](LICENSE). Copyright (C) 2026 Alex (kremonia).
+
+This add-on builds against and runs with MechJeb2, which is released under the GNU GPL version 3; MechJeb Flight Director is distributed under the same license. Source code is available in this repository.
 
 MechJeb Flight Director is an independent add-on. MechJeb2 is developed by its own authors; the Docking Alignment layout is inspired by DPAI (no DPAI code or DLL is included or required).
